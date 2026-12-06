@@ -1,0 +1,21 @@
+orders
+  maya buys 40 LDLM at $41.20                  -> accepted TB-88201, $1,648.00 held
+  her app retries the same tap                 -> accepted TB-88201, $1,648.00 held (the same order, nothing new placed)
+  maya's plan buys 19 XNAM at $52.40           -> rejected: insufficient buying power ($352.00 available)
+  leo buys 100 KTWK at $18.90                  -> rejected: KTWK is halted
+  leo sells 150 LDLM at $42.00                 -> accepted TB-88205, 150 LDLM held
+
+reports from the exchange
+  E-1: 25 of maya's fill at $41.05             -> TB-88201 partially_filled, 25 of 40 at $41.05
+  E-1 again, after a reconnect                 -> E-1 already applied, ignored
+  E-2: the other 15 fill at $41.20             -> TB-88201 filled, 40 of 40 at $41.20
+  E-3: 100 of leo's fill at $42.00             -> TB-88205 partially_filled, 100 of 150 at $42.00
+  leo taps cancel                              -> TB-88205 pending_cancel, everything still held
+  E-4: the exchange cancels the rest           -> TB-88205 cancelled, 50 released
+
+at the close
+  TB-1001 maya  cash    $355.75   held $0.00   LDLM 40
+  TB-2002 leo   cash $24,200.00   held $0.00   LDLM 100
+  orders        TB-88201 filled 40/40, TB-88203 rejected 0/19, TB-88204 rejected 0/100, TB-88205 cancelled 100/150
+  ledger        18 entries, assets that don't add to zero: 0, cash balances that differ from the ledger: 0
+  reconciliation 3 trades at the exchange, 3 in our books, breaks: 0

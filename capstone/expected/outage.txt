@@ -1,0 +1,8 @@
+the broker is stopped
+  maya buys 40 LDLM at $41.20   -> accepted TB-88201, $1,648.00 held
+  messages waiting in the outbox: 1   order status: new
+the broker is started again
+  messages waiting in the outbox: 0   order status: filled
+  TB-88201  E-1: 25 at $41.05, partially_filled 25/40
+  TB-88201  E-1 again: already applied, ignored
+  TB-88201  E-2: 15 at $41.20, filled 40/40

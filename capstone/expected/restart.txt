@@ -1,0 +1,7 @@
+  maya buys 40 LDLM at $41.20   -> accepted TB-88201, $1,648.00 held
+  ledger: 14 entries
+the ledger service is stopped
+  leo sells 150 LDLM at $42.00  -> accepted TB-88202, 150 LDLM held
+  order status: partially_filled
+the ledger service is started again
+  ledger: 18 entries, assets that don't add to zero: 0

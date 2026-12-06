@@ -1,0 +1,57 @@
+# Starts the database, a message broker and the three Python services, each in its own container.
+#   docker compose up -d --build --wait      then:  python3 ../scenarios/day.py
+#   docker compose down -v                    when you're done
+name: tally-bell-capstone
+include:
+  - ../../docker-compose.yml
+
+x-service: &service
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+    interval: 2s
+    retries: 30
+
+services:
+  # RabbitMQ, the message broker. Its web screen is at http://localhost:55475 (tally / local-lab-only):
+  # open Queues there while the day runs to watch messages arrive and leave.
+  broker:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: tally
+      RABBITMQ_DEFAULT_PASS: local-lab-only
+    ports: ["127.0.0.1:55474:5672", "127.0.0.1:55475:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      retries: 30
+
+  orders:
+    <<: *service
+    build: ./order-service
+    depends_on:
+      db: { condition: service_healthy }
+      broker: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://tally:local-lab-only@db:5432/orders_db
+      BROKER_URL: amqp://tally:local-lab-only@broker:5672
+    ports: ["127.0.0.1:55461:8000"]
+
+  ledger:
+    <<: *service
+    build: ./ledger-service
+    depends_on:
+      db: { condition: service_healthy }
+      broker: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://tally:local-lab-only@db:5432/ledger_db
+      BROKER_URL: amqp://tally:local-lab-only@broker:5672
+    ports: ["127.0.0.1:55462:8000"]
+
+  exchange:
+    <<: *service
+    build: ./exchange-sim
+    depends_on:
+      broker: { condition: service_healthy }
+    environment:
+      BROKER_URL: amqp://tally:local-lab-only@broker:5672
+    ports: ["127.0.0.1:55463:8000"]

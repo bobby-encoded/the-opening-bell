@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Bell.AppHost/Bell.AppHost.csproj" />
+  <Project Path="Bell.Exchange/Bell.Exchange.csproj" />
+  <Project Path="Bell.Ledger/Bell.Ledger.csproj" />
+  <Project Path="Bell.Orders/Bell.Orders.csproj" />
+  <Project Path="Bell.ServiceDefaults/Bell.ServiceDefaults.csproj" />
+  <Project Path="Bell.Tests/Bell.Tests.csproj" />
+</Solution>

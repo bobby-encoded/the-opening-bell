@@ -1,0 +1,13 @@
+# Tally & Bell lab: a local Postgres for the Opening Bell chapters. Local only, no cloud.
+name: tally-bell-lab
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: tally
+      POSTGRES_PASSWORD: local-lab-only
+      POSTGRES_DB: tallybell
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro

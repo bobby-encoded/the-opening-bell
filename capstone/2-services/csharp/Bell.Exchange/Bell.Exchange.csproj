@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="RabbitMQ.Client" Version="7.3.0" />
+    <ProjectReference Include="../Bell.ServiceDefaults/Bell.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>
